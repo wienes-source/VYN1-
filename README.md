@@ -16,7 +16,7 @@ De externe Google-afbeeldingslinks uit de export zijn voor publicatie vervangen 
 
 ## Contact
 
-De bestaande FormSubmit-ontvanger en het adres vin16d@icloud.com zijn behouden. Ontvangst vereist een geactiveerde FormSubmit-ontvanger; er is tijdens de controle geen bericht verstuurd. De website toont geen ongeverifieerde verzendbevestiging.
+De bestaande FormSubmit-ontvanger en het adres c4us@icloud.com zijn behouden. Ontvangst vereist een geactiveerde FormSubmit-ontvanger; er is tijdens de controle geen bericht verstuurd. De website toont geen ongeverifieerde verzendbevestiging.
 
 ## Archiefcontrole versie 5
 
