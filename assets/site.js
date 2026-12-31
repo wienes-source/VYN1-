@@ -2,7 +2,7 @@ const role = document.getElementById('role');
 if (role) {
   const params = new URLSearchParams(location.search);
   const selected = params.get('rol');
-  if (['professional', 'opdrachtgever', 'ondernemer'].includes(selected)) role.value = selected;
+  if (Array.from(role.options).some(option => option.value === selected)) role.value = selected;
   const area = params.get('vakgebied');
   const message = document.getElementById('message');
   if (message && ['Finance', 'Digital', 'HR', 'Management'].includes(area) && !message.value) {
