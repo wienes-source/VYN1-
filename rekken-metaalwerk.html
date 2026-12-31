@@ -18,6 +18,21 @@ select,input,.grid>*{min-width:0;max-width:100%}select{text-overflow:ellipsis}h1
 #kijk .secondary{padding:11px;min-width:42px}
 #kijk .count{font-size:13px;flex:1;text-align:center}
 @media(max-width:600px){#beelden .foto-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#beelden .foto-grid.pe{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#beelden .pe span{padding:6px;font-size:12px}#beelden .pe small{display:none}#beelden{padding:12px}#beelden .foto{font-size:13px}.foto span{padding:8px}#kijk .row{gap:4px}}
+
+.keuzeblok{grid-column:1/-1;min-width:0}
+.keuzevelden{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.keuzevelden label,.keuzevelden select{min-width:0;max-width:100%;text-overflow:ellipsis}
+.keuzefoto{display:flex;align-items:center;gap:14px;padding:12px;margin-top:12px;border-radius:12px;background:#f1f6f5;border:1px solid #d5e6e1;overflow-wrap:anywhere}
+.keuzefoto a{flex:0 0 34%;max-width:165px;text-align:center;background:white;border-radius:9px;overflow:hidden;font-size:12px;font-weight:650;cursor:zoom-in}
+.keuzefoto img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.keuzefoto span{display:block;padding:4px 0}
+.keuzefoto b,.keuzefoto small{display:block;font-size:15px;line-height:1.4}
+.keuzefoto small{font-size:13px;margin-top:5px}
+#keuze-zoom{border:none;border-radius:18px;width:min(92vw,700px);padding:16px;color:#142c38}
+#keuze-zoom img{width:100%;height:60vh;height:60dvh;object-fit:contain}
+#keuze-zoom::backdrop{background:#071b26da}
+#keuze-zoom h2{font-size:17px}
+@media(max-width:520px){.keuzefoto{gap:10px;padding:9px}.keuzefoto a{flex-basis:42%}.keuzefoto b{font-size:14px}.keuzefoto small{font-size:12px}}
 </style>
 <nav><a href="index.html">VYN1</a><a href="index.html#producten">← Alle producten</a></nav>
 <main><header><strong>VYN1 · PRODUCTEN &nbsp; / &nbsp; ZAKELIJK</strong><h1>Metalen rekken en maatwerk</h1><p>Vraag bij VYN1 een projectprijs aan of bestel op basis van uw offerte. VYN1 is uw enige aanspreekpunt voor prijzen, technische vragen en levering.</p></header>
@@ -44,8 +59,7 @@ select,input,.grid>*{min-width:0;max-width:100%}select{text-overflow:ellipsis}h1
 <p class="hint">VYN1 verwerkt uw gegevens via FormSubmit voor de behandeling van uw aanvraag. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
 <button id="send" disabled>Versturen</button><noscript>Schakel JavaScript in of neem contact op via onderstaande link.</noscript><p class="hint">Voltooi ook de controle van de verzenddienst. Bewaar uw referentie voor vragen. Lukt verzenden niet? <a href="mailto:c4us@icloud.com">Mail VYN1</a>.</p></section></form></main>
 <footer><span>© VYN1 · Extra</span><a href="contact.html">Contact</a></footer>
-<template id="line"><fieldset><legend></legend><div class="grid">
-<label>Model<select required><option value="">Kies een model</option></select></label>
+<template id="line"><fieldset><legend></legend><div class="grid"><div class="keuzeblok"><div class="keuzevelden"><label>Model<select required><option value="">Kies een model</option></select></label></div><div class="keuzefoto" aria-live="polite" hidden><a target="_blank" rel="noopener"><img alt=""><span>Vergroot</span></a><div><b></b><small></small></div></div></div>
 <label>Gewenste maat in mm<input maxlength="100" placeholder="Maat of nader te bepalen"></label>
 <label>Aantal stuks<input type="number" min="1" step="1" required value="1" class="quantity"></label>
 <label>Gewenste belasting (kg per niveau)<input type="number" min="1" step="any" placeholder="Indien van toepassing"></label><label>Gebruik<select><option>Nader te bepalen</option><option>Binnen</option><option>Buiten</option><option>Binnen en buiten</option></select></label><label>Richtprijs per stuk (optioneel)<input type="text" inputmode="decimal" pattern="[0-9]{1,8}([.,][0-9]{1,2})?" placeholder="€ excl. btw" title="Bijvoorbeeld 45,50"></label>
@@ -108,5 +122,37 @@ pick.onclick=()=>{
  }
  select.focus({preventScroll:true});select.closest('fieldset').scrollIntoView({block:'center'})
 }
+})()
+</script><dialog id="keuze-zoom" aria-labelledby="gekozen-titel"><h2 id="gekozen-titel"></h2><img alt=""><button type="button">Terug naar offerte</button></dialog><script>
+(()=>{
+ const area=document.getElementById('lines'),gallery=document.getElementById('beelden'),isPE=gallery.dataset.group==='pe';
+ const byName=new Map([...gallery.querySelectorAll('.foto')].map(card=>[card.dataset.name,card.querySelector('img')]));
+ const zoom=document.getElementById('keuze-zoom');
+ zoom.querySelector('button').onclick=()=>zoom.close();
+ function render(row){
+  const selects=row.querySelectorAll('select'),name=selects[0].value;
+  const preference=isPE?selects[1].value:'';
+  const key=isPE?(preference||(name.startsWith('MDPE')?'Blauwe rol':'Rechte buizen')):name;
+  const src=byName.get(key),panel=row.querySelector('.keuzefoto'),img=panel.querySelector('img'),link=panel.querySelector('a');
+  panel.hidden=!name;
+  link.hidden=!src;
+  const title=isPE?name+' · '+key:name;
+  panel.querySelector('b').textContent=title;
+  panel.querySelector('small').textContent=!src?'Eigen ontwerp zonder voorbeeldfoto. Beschrijf uw wensen bij de aanvraag.':isPE?'Voorbeeld van de uitvoering. De foto toont geen specifieke diameter of drukklasse.':'Voorbeeldfoto van dit model. Maat, kleur en afwerking kunnen afwijken.';
+  if(!src){img.removeAttribute('src');link.removeAttribute('href');link.onclick=null;return}
+  if(img.getAttribute('src')!==src.getAttribute('src'))img.src=src.getAttribute('src');
+  img.alt=src.alt;link.href=img.src;
+  link.setAttribute('aria-label','Vergroot foto van '+title);
+  link.onclick=e=>{
+   if(!zoom.showModal)return;
+   e.preventDefault();
+   const big=zoom.querySelector('img');big.src=img.src;big.alt=img.alt;
+   zoom.querySelector('h2').textContent=title;zoom.showModal()
+  }
+ }
+ area.addEventListener('change',e=>{if(e.target.tagName==='SELECT')render(e.target.closest('fieldset'))});
+ const refresh=()=>[...area.children].forEach(render);
+ document.getElementById('add').addEventListener('click',refresh);
+ window.addEventListener('pageshow',refresh);refresh()
 })()
 </script></html>
