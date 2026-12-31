@@ -1,9 +1,30 @@
 <!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PE-leidingen | VYN1 Extra</title><link rel="icon" href="favicon.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:#12273a;font:16px/1.5 system-ui,sans-serif}main,nav,footer{max-width:860px;margin:auto;padding:20px}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#056555}nav a:first-child{font-weight:900;font-size:24px;text-decoration:none;letter-spacing:-1px}header{background:#063d39;color:white;border-radius:22px;padding:clamp(22px,5vw,44px);position:relative;overflow:hidden}header:after{content:'';position:absolute;right:-128px;top:-105px;width:365px;height:365px;background:repeating-radial-gradient(circle,transparent 0 12px,#64e3bb33 13px 16px);border-radius:50%}header>*{position:relative;z-index:1;max-width:510px}strong{color:#91f5d6;font-size:12px;letter-spacing:2px}h1{font-size:clamp(32px,6vw,50px);line-height:1.08;margin:12px 0}h2{font-size:21px;margin:0 0 10px}p{margin:8px 0}section{margin-top:16px;padding:clamp(16px,4vw,28px);background:white;border:1px solid #dfe7ea;border-radius:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:14px}label{font-weight:650;font-size:14px;display:block}input,select,textarea,button{padding:12px;border:1px solid #9cadb6;border-radius:9px;font:inherit;font-size:16px;color:inherit;background:white;width:100%;margin-top:5px}button{background:#056555;color:white;border:0;font-weight:700;cursor:pointer}button:hover{background:#09493f}button.secondary{color:#056555;background:#e6f5f1;width:auto;font-size:14px}small,.hint,footer{font-size:14px;color:#496073}fieldset{margin:15px 0;border:1px solid #dfe7ea;border-radius:10px;padding:14px;min-width:0}legend{font-weight:bold}input[type=checkbox]{width:auto;margin-right:8px}output{font-weight:700}summary{cursor:pointer;font-weight:700}details{margin-top:16px}textarea{resize:vertical}[hidden]{display:none!important}
+
+#beelden .foto-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;margin:18px 0 8px}
+#beelden .foto{position:relative;text-align:left;overflow:hidden;padding:0;border:1px solid #dfe7ea;border-radius:13px;background:white;color:#163343;display:flex;flex-direction:column;align-items:stretch;margin:0;font-size:14px;line-height:1.35}
+#beelden .foto:hover,#beelden .foto:focus-visible{border-color:#057255;box-shadow:0 3px 14px #14382919}
+.foto img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;display:block;background:#f5f6f5}
+.foto span{padding:10px 11px;overflow-wrap:anywhere}
+.foto small{display:block;color:#12654f;font-size:11px;letter-spacing:1px;margin-bottom:4px}
+.foto:after{content:'＋';position:absolute;right:6px;top:6px;background:#fffffff2;color:#123;width:26px;height:26px;border-radius:50%;text-align:center;line-height:26px}
+#beelden .meer{width:100%;margin-top:12px}
+#kijk{width:min(92vw,650px);max-height:92dvh;border:0;border-radius:18px;padding:14px;color:#142c38}
+#kijk::backdrop{background:#061a24d9}
+#kijk img{width:100%;display:block;height:52vh;height:52dvh;object-fit:contain;background:#f5f6f5;border-radius:10px}
+#kijk .row{flex-wrap:nowrap;gap:6px;margin-bottom:10px}
+#kijk button{margin:0}#kijk h2{font-size:17px;margin:12px 0}
+#kijk .secondary{padding:11px;min-width:42px}
+#kijk .count{font-size:13px;flex:1;text-align:center}
+@media(max-width:600px){#beelden .foto-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#beelden .foto-grid.pe{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#beelden .pe span{padding:6px;font-size:12px}#beelden .pe small{display:none}#beelden{padding:12px}#beelden .foto{font-size:13px}.foto span{padding:8px}#kijk .row{gap:4px}}
 </style>
 <nav><a href="index.html">VYN1</a><a href="index.html">← Terug naar VYN1</a></nav>
 <main><header><strong>VYN1 EXTRA &nbsp; / &nbsp; ZAKELIJK</strong><h1>PE-leidingen</h1><p>Vraag bij VYN1 een projectprijs aan of bestel op basis van uw offerte. VYN1 is uw enige aanspreekpunt voor prijzen, technische vragen en levering.</p></header>
+<section id="beelden" data-group="pe"><h2>Producten in beeld</h2><p class="hint">Bekijk voorbeelden van buizen en rollen. Kies de materiaalsoort, maat en drukklasse in het formulier.</p><div id="fotolijst" class="foto-grid pe"><button type="button" class="foto" data-name="Rechte buizen" aria-label="Vergroot Rechte buizen"><img src="assets/producten/pe-01.webp" alt="Zwarte PE-buizen op lengte in een opslagrek" loading="eager" decoding="async"><span>Rechte buizen</span></button>
+<button type="button" class="foto" data-name="Blauwe rol" aria-label="Vergroot Blauwe rol"><img src="assets/producten/pe-02.webp" alt="Blauwe PE-leiding op rol" loading="eager" decoding="async"><span>Blauwe rol</span></button>
+<button type="button" class="foto" data-name="Zwarte rollen" aria-label="Vergroot Zwarte rollen"><img src="assets/producten/pe-03.webp" alt="Zwarte PE-leidingen op rol" loading="eager" decoding="async"><span>Zwarte rollen</span></button></div></section>
+<dialog id="kijk" aria-labelledby="foto-naam"><div class="row"><button class="prev secondary" type="button" aria-label="Vorige foto">←</button><span class="count" aria-live="polite"></span><button class="next secondary" type="button" aria-label="Volgende foto">→</button><button type="button" class="close secondary">Sluiten</button></div><img alt=""><h2 id="foto-naam"></h2><button class="pick" type="button">Kies model</button></dialog>
 <section><h2>Assortiment op aanvraag</h2><p>HDPE · PE 63, 80 en 100 · 20 tot 200 mm<br>MDPE · PE 80 · 20, 22 en 25 mm</p>
 <p class="hint">Voor beregening, proceswater en infrastructuur. Beschikbaarheid en geschiktheid worden per project beoordeeld. Nederlandse drinkwatergoedkeuring is niet aangetoond.</p>
 <details><summary>Welke gegevens hebt u nodig?</summary><p>Geef de buitendiameter, lengte en gewenste drukklasse op. Vermeld ook de werktemperatuur, benodigde keurmerken en eventuele eisen aan wanddikte of SDR. Vul indien gewenst uw richtprijs in euro per meter of per kilogram in, exclusief btw.</p></details></section>
@@ -12,7 +33,7 @@
 <section><h2>1. Offerte of bestelling</h2>
 <label>Ik wil<select id="mode" name="Verzoek"><option>Een offerte aanvragen</option><option>Bestellen volgens offerte</option></select></label>
 <div id="buy" hidden><p>De volledige offerte geldt, inclusief de daarin genoemde hoeveelheden, prijs en leveringsvoorwaarden. Vraag bij wijzigingen een nieuwe offerte aan.</p><div class="grid"><label>VYN1-offertenummer<input name="Offertenummer" maxlength="60" pattern=".*\S.*" required></label><label>Uw inkoopnummer (optioneel)<input name="Inkoopnummer" maxlength="60"></label></div></div>
-<div id="quote"><div id="lines"></div><div class="row"><button id="add" class="secondary" type="button">+ Leiding toevoegen</button><output id="total" aria-live="polite"></output></div>
+<div id="quote"><p id="foto-melding" role="alert" hidden>Er staan al twaalf producten in uw aanvraag. Verwijder eerst een regel om een ander model toe te voegen.</p><div id="lines"></div><div class="row"><button id="add" class="secondary" type="button">+ Leiding toevoegen</button><output id="total" aria-live="polite"></output></div>
 <label>Toepassing en technische eisen<textarea required name="Project" rows="3" maxlength="1800" placeholder="Bijvoorbeeld beregening van sportvelden, gewenste drukklasse en keurmerken"></textarea></label></div></section>
 <section><h2>2. Bedrijf en levering</h2><div class="grid">
 <label>Bedrijfsnaam<input name="Bedrijf" required autocomplete="organization" maxlength="100"></label><label>Contactpersoon<input name="Contactpersoon" required autocomplete="name" maxlength="100"></label><label>Zakelijk e-mailadres<input type="email" name="email" required autocomplete="email" maxlength="150"></label>
@@ -41,4 +62,40 @@ function add(){const f=el('line').content.firstElementChild.cloneNode(true),[typ
  function options(){const pn=f.querySelectorAll('select')[2];pn.selectedIndex=0;Array.from(pn.options).forEach((o,i)=>o.disabled=i>0&&i<([2,1,1,5][type.selectedIndex]));diam.replaceChildren(new Option('Kies maat',''),...(type.selectedIndex===3?[20,22,25]:[20,25,32,40,50,63,75,90,110,125,140,160,180,200]).map(x=>new Option(x,x)))}
  type.onchange=options;options();f.querySelector('button').onclick=()=>{f.remove();update()};lines.append(f);update()}
 el('add').onclick=add;form.oninput=update;form.onchange=update;form.onsubmit=()=>{el('send').disabled=true};window.onpageshow=update;add()
+</script><script>
+(()=>{
+const section=document.getElementById('beelden'),photos=[...section.querySelectorAll('.foto')],more=section.querySelector('.meer'),dialog=document.getElementById('kijk'),large=dialog.querySelector('img'),pick=dialog.querySelector('.pick'),mode=document.getElementById('mode'),lines=document.getElementById('lines'),pipes=section.dataset.group==='pe';
+let active=0;
+function show(i){
+ active=(i+photos.length)%photos.length;
+ const target=photos[active],img=target.querySelector('img');
+ large.src=img.src;large.alt=img.alt;
+ dialog.querySelector('h2').textContent=target.dataset.name;
+ dialog.querySelector('.count').textContent=(active+1)+' / '+photos.length;
+ pick.textContent=pipes?'Kies leidingtype en maat':'Kies dit model voor de offerte';
+ if(!dialog.open)dialog.showModal()
+}
+photos.forEach((card,i)=>card.onclick=()=>show(i));
+if(more)more.onclick=()=>{const open=more.getAttribute('aria-expanded')!=='true';more.setAttribute('aria-expanded',String(open));photos.slice(6).forEach(card=>card.hidden=!open);more.textContent=open?'Minder voorbeelden':'Alle '+photos.length+' voorbeelden bekijken';if(open)photos[6].focus({preventScroll:true});else section.scrollIntoView()};
+dialog.querySelector('.close').onclick=()=>dialog.close();
+dialog.querySelector('.prev').onclick=()=>show(active-1);
+dialog.querySelector('.next').onclick=()=>show(active+1);
+dialog.onkeydown=e=>{if(e.key==='ArrowRight')show(active+1);if(e.key==='ArrowLeft')show(active-1)};
+pick.onclick=()=>{
+ dialog.close();
+ mode.selectedIndex=0;mode.dispatchEvent(new Event('change',{bubbles:true}));
+ const selects=()=>[...lines.children].map(f=>f.querySelector('select'));
+ let select=selects()[0];
+ if(!pipes){
+ const model=photos[active].dataset.name;
+ select=selects().find(s=>s.value===model)||selects().find(s=>!s.value);
+ if(!select&&lines.children.length<12){document.getElementById('add').click();select=selects().pop()}
+ const msg=document.getElementById('foto-melding');
+ msg.hidden=!!select;
+ if(!select){msg.scrollIntoView({block:'center'});return}
+ if(select.value!==model){select.value=model;select.dispatchEvent(new Event('change',{bubbles:true}))}
+ }
+ select.focus({preventScroll:true});select.closest('fieldset').scrollIntoView({block:'center'})
+}
+})()
 </script></html>
