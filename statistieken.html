@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Bezoekers | VYN1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#10243a;font:16px/1.5 system-ui,sans-serif}header{background:#10243a;color:white}header div,main{max-width:1080px;margin:auto;padding:20px}header div,.row,form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header div,.row{justify-content:space-between}a{color:inherit;text-decoration:none;font-size:23px;font-weight:850}a span{color:#65dfce}h1{font-size:clamp(28px,5vw,40px);letter-spacing:-.04em;margin:20px 0 4px}h2{font-size:17px;margin:0 0 12px}p,small{color:#546678}p{margin:4px 0 22px}section{border:1px solid #dfe6ed;background:white;padding:22px;border-radius:16px;margin:8px 0}button,input,select{font:inherit;border:1px solid #bdcad6;padding:10px 14px;border-radius:9px;background:white;color:inherit;max-width:100%}button{background:#006b62;color:white;border-color:transparent;cursor:pointer}button:disabled{opacity:.55;cursor:default}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}strong{font-size:32px;display:block}#chart{display:flex;align-items:end;gap:3px;height:176px;margin:22px 0 8px}#chart div{background:#008677;flex:1;min-width:0;border-radius:4px 4px 0 0}article{margin:14px 0;overflow-wrap:anywhere}i{display:block;height:5px;border-radius:5px;background:#009a88;margin-top:6px}details{margin-top:16px}summary{cursor:pointer}#notice{margin:16px 0;color:#824100}[hidden]{display:none!important}
+</style>
+<header><div><a href="/">VYN<span>1</span></a> Websitebeheer</div></header>
+<main><h1>Bezoekersoverzicht</h1><p>VYN1.com · Nederlandse tijd</p>
+<section><form id="filters"><select aria-label="Periode" id="period"><option>Dag</option><option selected>Week</option><option>Maand</option><option>Jaar</option></select><input id="date" aria-label="Kies een datum binnen de periode" type="date" required><button>Bekijken</button></form>
+<div id="range"></div><div role="status" id="notice"></div>
+<form id="login" hidden><input type="password" id="key" autocomplete="current-password" placeholder="Toegangscode" aria-label="Toegangscode" required><button>Inloggen</button></form><button id="logout" hidden>Uitloggen</button></section>
+<div class="grid" id="numbers"></div>
+<section><h2>Bezoekers per <span id="unit"></span></h2><div id="chart" hidden></div><div class="row" id="axis"></div><details hidden id="detail"><summary>Alle meetpunten</summary><div id="values"></div></details><small>Een bezoeker kan in meerdere tijdvakken voorkomen. Het periodetotaal telt iedere herkende browser één keer.</small></section>
+<div class="grid" id="lists"></div>
+<p>Het land is een schatting. Bij direct of onbekend bezoek heeft de browser geen verwijzende website doorgegeven. Bezoekers die de meting weigeren ontbreken.</p></main>
+<script>
+const endpoint='', $=id=>document.getElementById(id), date=$('date'),period=$('period'),fmt=d=>d.toISOString().slice(0,10),nl=d=>d.toLocaleDateString('nl-NL',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
+date.value=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam'}).format(new Date());
+let token='',seq=0;
+function interval(){
+ let a=new Date(date.value+'T00:00Z'),k=period.selectedIndex;
+ if(k===1)a.setUTCDate(a.getUTCDate()-(a.getUTCDay()+6)%7);
+ if(k>=2)a.setUTCDate(1);
+ if(k===3)a.setUTCMonth(0);
+ let b=new Date(a);
+ if(k<2)b.setUTCDate(b.getUTCDate()+(k?7:1));else b.setUTCMonth(b.getUTCMonth()+(k===2?1:12));
+ return [fmt(a),fmt(b),['uur','dag','dag','maand'][k]]
+}
+function el(tag,parent,label){let n=document.createElement(tag);parent.append(n);n.textContent=label??'';return n}
+function rows(box,data){
+ let max=Math.max(1,...data.map(r=>r[1]));
+ for(let [name,v] of data){let r=el('article',box),line=el('div',r);line.className='row';el('span',line,name);el('b',line,v);el('i',r).style.width=100*v/max+'%'}
+}
+function render(data){
+ for(let id of ['numbers','lists','chart','axis','values'])$(id).replaceChildren();
+ ['Unieke browsers','Paginaweergaven'].forEach((label,i)=>{let s=el('section',$('numbers'));el('h2',s,label);el('strong',s,data?.totals[i]??'—')});
+ ['Landen','Verwijzende websites','Bekeken pagina’s'].forEach((label,i)=>{let s=el('section',$('lists'));el('h2',s,label);el('small',s,i===2?'Weergaven':'Unieke browsers');if(data)rows(s,data.groups[i]);else el('strong',s,'—')});
+ $('detail').hidden=$('chart').hidden=!data?.series.length;
+ if(!data?.series.length)return;
+ let peak=Math.max(1,...data.series.map(r=>r[1]));
+ for(let [t,v] of data.series){let bar=el('div',$('chart'));bar.style.height=100*v/peak+'%';bar.title=t+' · '+v}
+ el('small',$('axis'),data.series[0][0]);el('small',$('axis'),data.series.at(-1)[0]);rows($('values'),data.series)
+}
+async function refresh(){
+ let n=++seq;render(null);if(!date.value)return;
+ let [from,to,unit]=interval();$('range').textContent=nl(new Date(from))+' t/m '+nl(new Date(Date.parse(to)-86400000));$('unit').textContent=unit;
+ let msg=$('notice');$('login').hidden=!endpoint||!!token;$('logout').hidden=!token;
+ if(!endpoint){msg.textContent='De bezoekersmeting is nog niet aangesloten. Er zijn geen cijfers beschikbaar.';return}
+ if(!token){msg.textContent='Log in om de cijfers te bekijken.';return}
+ msg.textContent='Cijfers ophalen…';
+ try{let res=await fetch(endpoint+'/report',{method:'POST',headers:{'X-Access':token},body:JSON.stringify({from,to,unit}),cache:'no-store'});if(n!==seq)return;
+ if(res.status===401){token='';refresh();msg.textContent='Toegang geweigerd.';return}
+ if(!res.ok)throw Error();let data=await res.json();if(n!==seq)return;render(data);msg.textContent=data.totals[1]?'':'Geen metingen in deze periode.'}
+ catch{if(n===seq){render(null);msg.textContent='Ophalen mislukt. Probeer het opnieuw.'}}
+}
+$('filters').onsubmit=e=>{e.preventDefault();refresh()};period.onchange=date.onchange=refresh;
+$('login').onsubmit=e=>{e.preventDefault();token=$('key').value;$('key').value='';refresh()};
+$('logout').onclick=()=>{token='';refresh()};window.onpagehide=$('logout').onclick;refresh()
+</script></html>
