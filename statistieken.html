@@ -10,11 +10,11 @@
 <div id="range"></div><div role="status" id="notice"></div>
 <form id="login" hidden><input type="password" id="key" autocomplete="current-password" placeholder="Toegangscode" aria-label="Toegangscode" required><button>Inloggen</button></form><button id="logout" hidden>Uitloggen</button></section>
 <div class="grid" id="numbers"></div>
-<section><h2>Bezoekers per <span id="unit"></span></h2><div id="chart" hidden></div><div class="row" id="axis"></div><details hidden id="detail"><summary>Alle meetpunten</summary><div id="values"></div></details><small>Een bezoeker kan in meerdere tijdvakken voorkomen. Het periodetotaal telt iedere herkende browser één keer.</small></section>
+<section><h2>Bezoeken per <span id="unit"></span></h2><div id="chart" hidden></div><div class="row" id="axis"></div><details hidden id="detail"><summary>Alle meetpunten</summary><div id="values"></div></details><small>Een nieuwe binnenkomst telt als bezoek. Interne klikken tellen alleen als paginaweergaven. Dezelfde persoon kan vaker meetellen.</small></section>
 <div class="grid" id="lists"></div>
 <p>Het land is een schatting. Bij direct of onbekend bezoek heeft de browser geen verwijzende website doorgegeven. Bezoekers die de meting weigeren ontbreken.</p></main>
 <script>
-const endpoint='', $=id=>document.getElementById(id), date=$('date'),period=$('period'),fmt=d=>d.toISOString().slice(0,10),nl=d=>d.toLocaleDateString('nl-NL',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
+const endpoint='https://kyvonvfmcdkvxazwvozw.supabase.co/rest/v1/rpc/rapport', $=id=>document.getElementById(id), date=$('date'),period=$('period'),fmt=d=>d.toISOString().slice(0,10),nl=d=>d.toLocaleDateString('nl-NL',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
 date.value=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam'}).format(new Date());
 let token='',seq=0;
 function interval(){
@@ -24,7 +24,7 @@ function interval(){
  if(k===3)a.setUTCMonth(0);
  let b=new Date(a);
  if(k<2)b.setUTCDate(b.getUTCDate()+(k?7:1));else b.setUTCMonth(b.getUTCMonth()+(k===2?1:12));
- return [fmt(a),fmt(b),['uur','dag','dag','maand'][k]]
+ return [fmt(a),fmt(b),['dag','dag','dag','maand'][k]]
 }
 function el(tag,parent,label){let n=document.createElement(tag);parent.append(n);n.textContent=label??'';return n}
 function rows(box,data){
@@ -33,8 +33,8 @@ function rows(box,data){
 }
 function render(data){
  for(let id of ['numbers','lists','chart','axis','values'])$(id).replaceChildren();
- ['Unieke browsers','Paginaweergaven'].forEach((label,i)=>{let s=el('section',$('numbers'));el('h2',s,label);el('strong',s,data?.totals[i]??'—')});
- ['Landen','Verwijzende websites','Bekeken pagina’s'].forEach((label,i)=>{let s=el('section',$('lists'));el('h2',s,label);el('small',s,i===2?'Weergaven':'Unieke browsers');if(data)rows(s,data.groups[i]);else el('strong',s,'—')});
+ ['Bezoeken','Paginaweergaven'].forEach((label,i)=>{let s=el('section',$('numbers'));el('h2',s,label);el('strong',s,data?.totals[i]??'—')});
+ ['Landen','Verwijzende websites','Bekeken pagina’s'].forEach((label,i)=>{let s=el('section',$('lists'));el('h2',s,label);el('small',s,i===2?'Weergaven':'Bezoeken');if(data)rows(s,data.groups[i]);else el('strong',s,'—')});
  $('detail').hidden=$('chart').hidden=!data?.series.length;
  if(!data?.series.length)return;
  let peak=Math.max(1,...data.series.map(r=>r[1]));
@@ -48,12 +48,27 @@ async function refresh(){
  if(!endpoint){msg.textContent='De bezoekersmeting is nog niet aangesloten. Er zijn geen cijfers beschikbaar.';return}
  if(!token){msg.textContent='Log in om de cijfers te bekijken.';return}
  msg.textContent='Cijfers ophalen…';
- try{let res=await fetch(endpoint+'/report',{method:'POST',headers:{'X-Access':token},body:JSON.stringify({from,to,unit}),cache:'no-store'});if(n!==seq)return;
- if(res.status===401){token='';refresh();msg.textContent='Toegang geweigerd.';return}
- if(!res.ok)throw Error();let data=await res.json();if(n!==seq)return;render(data);msg.textContent=data.totals[1]?'':'Geen metingen in deze periode.'}
+ try{
+ let list=[];
+ for(let offset=0;;offset+=500){
+ let res=await fetch(endpoint+'?offset='+offset+'&limit=500',{method:'POST',headers:{apikey:'sb_publishable_pzG5MFIDusFjiPmbRomZ8w_v-WejCh3','Content-Type':'application/json'},body:JSON.stringify({sleutel:token,vanaf:from,tot:to}),cache:'no-store'});
+ if(n!==seq)return;
+ if([401,403].includes(res.status)){token='';refresh();msg.textContent='Toegang geweigerd.';return}
+ if(!res.ok)throw Error();
+ let batch=await res.json();if(n!==seq)return;list.push(...batch);if(batch.length<500)break;
+ }
+ let countries=new Intl.DisplayNames(['nl'],{type:'region'}), series=new Map(),groups=[new Map(),new Map(),new Map()],totals=[0,0];
+ for(let d=new Date(from);fmt(d)<to;d.setUTCDate(d.getUTCDate()+1))series.set(fmt(d).slice(0,unit==='maand'?7:10),0);
+ for(let r of list){
+ totals[0]+=r.bezoeken;totals[1]+=r.weergaven;
+ let k=r.d.slice(0,unit==='maand'?7:10);series.set(k,series.get(k)+r.bezoeken);
+ [r.land==='XX'?'Onbekend':countries.of(r.land),r.bron||'Direct of onbekend',r.pad==='/'?'Home':r.pad].forEach((label,i)=>{let v=i===2?r.weergaven:r.bezoeken;if(v)groups[i].set(label,(groups[i].get(label)||0)+v)})
+ }
+ let data={totals,groups:groups.map(g=>[...g].sort((a,b)=>b[1]-a[1])),series:[...series].map(([d,v])=>[new Date(d).toLocaleDateString('nl-NL',{month:'short',day:d.length>7?'numeric':undefined,timeZone:'UTC'}),v])};
+ render(data);msg.textContent=data.totals[1]?'':'Geen metingen in deze periode.'}
  catch{if(n===seq){render(null);msg.textContent='Ophalen mislukt. Probeer het opnieuw.'}}
 }
 $('filters').onsubmit=e=>{e.preventDefault();refresh()};period.onchange=date.onchange=refresh;
-$('login').onsubmit=e=>{e.preventDefault();token=$('key').value;$('key').value='';refresh()};
+$('login').onsubmit=e=>{e.preventDefault();token=$('key').value.trim();$('key').value='';refresh()};
 $('logout').onclick=()=>{token='';refresh()};window.onpagehide=$('logout').onclick;refresh()
 </script></html>
