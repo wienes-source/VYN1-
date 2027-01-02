@@ -48,29 +48,58 @@
 <section><h2>1. Offerte of bestelling</h2>
 <label>Ik wil<select id="mode" name="Verzoek"><option>Een offerte aanvragen</option><option>Bestellen volgens offerte</option></select></label>
 <div id="buy" hidden><p>De volledige offerte geldt, inclusief de daarin genoemde hoeveelheden, prijs en leveringsvoorwaarden. Vraag bij wijzigingen een nieuwe offerte aan.</p><div class="grid"><label>VYN1-offertenummer<input name="Offertenummer" maxlength="60" pattern=".*\S.*" required></label><label>Uw inkoopnummer (optioneel)<input name="Inkoopnummer" maxlength="60"></label></div></div>
-<div id="quote"><p id="foto-melding" role="alert" hidden>Er staan al twaalf producten in uw aanvraag. Verwijder eerst een regel om een ander model toe te voegen.</p><div id="lines"></div><div class="row"><button id="add" class="secondary" type="button">+ Leiding toevoegen</button><output id="total" aria-live="polite"></output></div>
+<div id="quote"><p><strong>Besteleenheden voor HDPE PE 80</strong><br>Als richtlijn geldt 1.000 m voor Ø 50 mm en 500 m voor Ø 63 mm. De besteleenheid hangt af van de uitvoering en drukklasse. Ook voor kleinere diameters of kortere lengtes kunt u een offerte aanvragen. Vul de gewenste lengte in. Wij berekenen de prijs op maat en sturen u na uw aanvraag een offerte per e-mail.</p><p id="foto-melding" role="alert" hidden>Er staan al twaalf producten in uw aanvraag. Verwijder eerst een regel om een ander model toe te voegen.</p><div id="lines"></div><div class="row"><button id="add" class="secondary" type="button">+ Leiding toevoegen</button><output id="total" aria-live="polite"></output></div>
 <label>Toepassing en technische eisen<textarea required name="Project" rows="3" maxlength="1800" placeholder="Bijvoorbeeld beregening van sportvelden, gewenste drukklasse en keurmerken"></textarea></label></div></section>
 <section><h2>2. Bedrijf en levering</h2><div class="grid">
 <label>Bedrijfsnaam<input name="Bedrijf" required autocomplete="organization" maxlength="100"></label><label>Contactpersoon<input name="Contactpersoon" required autocomplete="name" maxlength="100"></label><label>Zakelijk e-mailadres<input type="email" name="email" required autocomplete="email" maxlength="150"></label>
 <label>Telefoon (optioneel)<input name="Telefoon" type="tel" autocomplete="tel" maxlength="32"></label><label>Postcode en afleverplaats<input required name="Afleverplaats" maxlength="120"></label><label>Gewenste leverdatum (optioneel)<input type="date" id="date" name="Voorkeursdatum"></label></div></section>
-<section><h2>3. Controleren en versturen</h2><p id="summary"></p><p id="note"></p>
+<section><h2>3. Controleren en versturen</h2><p id="summary"></p><div id="breakdown" aria-live="polite" hidden></div><input type="hidden" name="Berekening per leiding" id="details" disabled><p id="note"></p>
 <label id="agree" hidden><input type="checkbox" required name="Akkoord" value="Ja">Ik ben bevoegd om namens het bedrijf te bestellen en ga akkoord met de genoemde offerte.</label>
 <p class="hint">VYN1 verwerkt uw gegevens via FormSubmit voor de behandeling van uw aanvraag. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
 <button id="send" disabled>Versturen</button><noscript>Schakel JavaScript in of neem contact op via onderstaande link.</noscript><p class="hint">Voltooi ook de controle van de verzenddienst. Bewaar uw referentie voor vragen. Lukt verzenden niet? <a href="mailto:c4us@icloud.com">Mail VYN1</a>.</p></section></form></main>
 <footer><span>© VYN1 · Extra</span><a href="contact.html">Contact</a></footer>
-<template id="line"><fieldset><legend></legend><div class="grid"><div class="keuzeblok"><div class="keuzevelden"><label>Type<select><option>HDPE PE 100</option><option>HDPE PE 80</option><option>HDPE PE 63</option><option>MDPE PE 80</option></select></label><label>Voorkeur voor uitvoering<select class="uitvoering"><option value="">In overleg</option><option>Rechte buizen</option><option>Blauwe rol</option><option>Zwarte rollen</option></select></label></div><div class="keuzefoto" aria-live="polite" hidden><a target="_blank" rel="noopener"><img alt=""><span>Vergroot</span></a><div><b></b><small></small></div></div></div><label>Buitendiameter (mm)<select required></select></label><label>Lengte (m)<input type="number" min="1" max="10000000" step="1" required></label><label>Gewenste drukklasse<select><option>Nader af te stemmen</option><option>PN 2,5</option><option>PN 4</option><option>PN 6</option><option>PN 8</option><option>PN 10</option><option>PN 12,5</option><option>PN 16</option></select></label><label>Richtprijs excl. btw (optioneel)<input type="text" inputmode="decimal" pattern="[0-9]{1,8}([.,][0-9]{1,4})?" placeholder="Bijv. 2,50" title="Gebruik een bedrag zonder euroteken, bijvoorbeeld 2,50"></label><label>Prijseenheid<select><option>EUR per meter</option><option>EUR per kilogram</option></select></label></div><button class="secondary" type="button">Verwijderen</button></fieldset></template>
+<template id="line"><fieldset><legend></legend><div class="grid"><div class="keuzeblok"><div class="keuzevelden"><label>Type<select><option>HDPE PE 100</option><option>HDPE PE 80</option><option>HDPE PE 63</option><option>MDPE PE 80</option></select></label><label>Voorkeur voor uitvoering<select class="uitvoering"><option value="">In overleg</option><option>Rechte buizen</option><option>Blauwe rol</option><option>Zwarte rollen</option></select></label></div><div class="keuzefoto" aria-live="polite" hidden><a target="_blank" rel="noopener"><img alt=""><span>Vergroot</span></a><div><b></b><small></small></div></div></div><label>Buitendiameter (mm)<select required></select><small class="unit" aria-live="polite"></small></label><label>Lengte (m)<input type="number" min="1" max="10000000" step="1" required></label><label>Gewenste drukklasse<select><option>Nader af te stemmen</option><option>PN 2,5</option><option>PN 4</option><option>PN 6</option><option>PN 8</option><option>PN 10</option><option>PN 12,5</option><option>PN 16</option></select></label><label>Richtprijs excl. btw (optioneel)<input type="text" inputmode="decimal" pattern="[0-9]{1,8}([.,][0-9]{1,4})?" placeholder="Bijv. 2,50" title="Gebruik een bedrag zonder euroteken, bijvoorbeeld 2,50"></label><label>Prijseenheid<select><option>EUR per meter</option><option>EUR per kilogram</option></select></label></div><button class="secondary" type="button">Verwijderen</button></fieldset></template>
 <script>
 const el=id=>document.getElementById(id), lines=el('lines'), form=el('order');
 const id='PE-'+crypto.getRandomValues(new Uint32Array(2)).join('-');el('ref').value=id;
 const now=new Date();el('date').min=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const meters=n=>n.toLocaleString('nl-NL')+' m';
+function describeLine(f,i){
+ const [type,,diam,,basis]=f.querySelectorAll('select');
+ const [length,price]=f.querySelectorAll('input');
+ const unit=type.value==='HDPE PE 80'?({50:1000,63:500})[diam.value]:0;
+ f.querySelector('.unit').textContent=unit?'Besteleenheid als richtlijn: '+meters(unit)+'. Korter kan op aanvraag.':'';
+ if(!diam.value||!length.validity.valid)return '';
+ const m=length.valueAsNumber;
+ let info='Leiding '+(i+1)+' · Ø '+diam.value+' mm · '+meters(m);
+ if(unit){
+   const full=Math.floor(m/unit), extra=m%unit;
+   const parts=[];
+   if(full)parts.push(full+' × '+meters(unit));
+   if(extra)parts.push(meters(extra)+' op maat');
+   info+=' — '+parts.join(' + ')+'. Richtlijn per besteleenheid: '+meters(unit)+'.';
+ }else info+=' — Prijs op aanvraag.';
+ if(price.value&&price.validity.valid&&basis.selectedIndex===0){
+   const cents=Math.round(Number(price.value.replace(',','.'))*10000);
+   const amount=Math.round(m*cents/100)/100;
+   info+=' Totaal op basis van uw eigen richtprijs: '+amount.toLocaleString('nl-NL',{style:'currency',currency:'EUR'})+' excl. btw.';
+ }
+ return info;
+}
 function update(){
  const buy=el('mode').selectedIndex===1;
  for(const key of ['buy','agree','quote']){const box=el(key);box.hidden=key==='quote'?buy:!buy;box.querySelectorAll('input,textarea,select').forEach(n=>n.disabled=box.hidden)}
  let sum=0;const items=[...lines.children];items.forEach((f,i)=>{f.querySelector('legend').textContent='Leiding '+(i+1);f.querySelector('button').hidden=items.length===1;
  f.querySelectorAll('select,input').forEach((n,j)=>n.name=(i+1)+' '+['Type','Voorkeur uitvoering','Diameter mm','Meters','Drukklasse gewenst','Richtprijs excl btw','Prijseenheid'][j]);sum+=Number(f.querySelector('input').value)});
+ const rows=buy?[]:items.map(describeLine).filter(Boolean);
+ const show=rows.length===items.length&&!buy;
+ el('breakdown').hidden=!show;
+ el('breakdown').replaceChildren(...rows.map(t=>{const p=document.createElement('p');p.textContent=t;return p}));
+ el('details').disabled=!show;
+ el('details').value=rows.join(' | ');
  el('add').hidden=items.length>=12;el('total').textContent=sum.toLocaleString('nl-NL')+' m totaal';
  el('summary').textContent=(buy?'Bestelling volgens offerte':items.length+' × leiding · '+el('total').textContent)+' · Referentie '+id;
- el('note').textContent=buy?'Uw bestelling is definitief na schriftelijke bevestiging door VYN1. U betaalt hier niets.':'Deze aanvraag is vrijblijvend. Prijs, transport en levertijd volgen in de offerte.';
+ el('note').textContent=buy?'Uw bestelling is definitief na schriftelijke bevestiging door VYN1. U betaalt hier niets.':'Uw aanvraag is vrijblijvend. Na verzending ontvangt u per e-mail onze offerte met de berekende prijs voor de gevraagde lengte, transportkosten en levertijd. Uw eigen richtprijs is geen aanbod van VYN1.';
  el('subject').value='VYN1 Extra | '+(buy?'Bestelling':'Offerteaanvraag')+' | '+id;el('send').textContent=buy?'Bestelling indienen':'Offerte aanvragen';el('send').disabled=false
 }
 function add(){const f=el('line').content.firstElementChild.cloneNode(true),[type,,diam]=f.querySelectorAll('select');
